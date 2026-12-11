@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!package.json
+!*.ts
+!public/
+!public/**

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Analysis · Mini AI Interviewer</title>
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/shared.css" />
+    <link rel="stylesheet" href="/analysis.css" />
+    <script type="module" src="/navigation.js"></script>
+    <script type="module" src="/welcome.js"></script>
+    <script type="module" src="/analysis.js"></script>
+  </head>
+  <body>
+    <aside class="app-sidebar" aria-label="Navigation">
+      <details class="sidebar-disclosure" open>
+        <summary class="button sidebar-toggle" aria-label="Toggle sidebar" title="Toggle sidebar">
+          <span class="sidebar-icon" aria-hidden="true"></span>
+        </summary>
+        <a class="brand" href="/">Mini AI Interviewer</a>
+        <nav aria-label="App views">
+          <a class="button" href="/">Interview</a>
+          <a class="button" href="/analysis" aria-current="page">Analysis</a>
+        </nav>
+      </details>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to night mode" title="Switch to night mode">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-label">Night mode</span>
+      </button>
+    </aside>
+    <main class="shell main-layout">
+      <section id="analysis-view" aria-labelledby="analysis-heading">
+        <header class="analysis-header">
+          <div>
+            <h1 id="analysis-heading">Interview analysis</h1>
+            <p id="analysis-status" class="note" role="status"></p>
+          </div>
+          <div class="topic-filter" id="filter" hidden>
+            <label for="topic-filter">Topic</label>
+            <select id="topic-filter"></select>
+          </div>
+        </header>
+        <p id="analysis-error" class="error" role="alert" hidden></p>
+        <div id="charts" class="charts"></div>
+      </section>
+    </main>
+  </body>
+</html>

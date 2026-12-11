@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mini AI Interviewer</title>
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/shared.css" />
+    <link rel="stylesheet" href="/interview.css" />
+    <script type="module" src="/navigation.js"></script>
+    <script type="module" src="/welcome.js"></script>
+    <script type="module" src="/interview.js"></script>
+  </head>
+  <body>
+    <aside class="app-sidebar" aria-label="Navigation">
+      <details class="sidebar-disclosure" open>
+        <summary class="button sidebar-toggle" aria-label="Toggle sidebar" title="Toggle sidebar">
+          <span class="sidebar-icon" aria-hidden="true"></span>
+        </summary>
+        <a class="brand" href="/">Mini AI Interviewer</a>
+        <nav aria-label="App views">
+          <a class="button" href="/" aria-current="page">Interview</a>
+          <a class="button" href="/analysis">Analysis</a>
+        </nav>
+      </details>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to night mode" title="Switch to night mode">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-label">Night mode</span>
+      </button>
+    </aside>
+    <main class="shell main-layout">
+      <section id="interview-view" aria-label="Interview">
+        <div id="welcome" class="welcome">
+          <h1>Choose an interview topic</h1>
+          <p>
+            Answer four questions, one at a time, and get a short report based
+            on your answers.
+          </p>
+          <form id="setup">
+            <label for="topic">Interview topic</label>
+            <input
+              id="topic"
+              name="topic"
+              maxlength="240"
+              required
+              placeholder="e.g. AI in the workplace"
+            />
+            <button type="submit" class="primary">Start Interview!</button>
+          </form>
+          <p class="note">
+            Chat messages are sent to Claude. Accepted answers are saved
+            locally.
+          </p>
+        </div>
+        <section id="session" hidden>
+          <header class="session-header">
+            <div>
+              <h1 id="current-topic"></h1>
+              <label id="progress-label" for="progress"></label>
+              <progress id="progress" value="0" max="4"></progress>
+            </div>
+            <button id="new-interview" type="button">New interview</button>
+          </header>
+          <div
+            id="messages"
+            class="messages"
+            role="log"
+            aria-label="Interview conversation"
+          ></div>
+          <div id="typing" class="typing" aria-hidden="true" hidden>
+            <span></span><span></span><span></span>
+          </div>
+          <article id="report" class="report" hidden></article>
+          <div id="report-actions" class="report-actions" hidden>
+            <a id="download" class="button">Download transcript and report</a>
+            <button id="new-interview-after-report" type="button">New interview</button>
+          </div>
+          <form id="composer" class="composer" hidden>
+            <label for="message" class="sr-only">Your message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="2"
+              maxlength="6000"
+              required
+              placeholder="Answer the question or ask for a rephrase…"
+            ></textarea>
+            <button type="submit" class="primary">Send</button>
+          </form>
+        </section>
+        <p id="interview-status" class="note" role="status" hidden></p>
+        <p id="interview-error" class="error" role="alert" hidden></p>
+        <button id="retry" type="button" hidden>Try again</button>
+      </section>
+    </main>
+  </body>
+</html>

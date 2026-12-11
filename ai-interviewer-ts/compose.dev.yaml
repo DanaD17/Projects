@@ -1,0 +1,5 @@
+services:
+  interviewer:
+    command: ["node", "server.ts", "--dev"]
+    volumes:
+      - "./public:/app/public:ro"

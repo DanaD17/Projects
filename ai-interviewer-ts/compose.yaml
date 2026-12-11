@@ -1,0 +1,13 @@
+services:
+  interviewer:
+    build: .
+    ports:
+      - "127.0.0.1:${INTERVIEWER_PORT:-8502}:8501"
+    volumes:
+      - "./interviews:/app/interviews"
+    secrets:
+      - anthropic_api_key
+
+secrets:
+  anthropic_api_key:
+    environment: ANTHROPIC_API_KEY
